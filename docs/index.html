@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>kev-detective Demo Report</title>
+<style>
+  body { margin:0; padding:24px; background:#020617; color:#e2e8f0; font-family:system-ui,-apple-system,sans-serif; }
+  h1 { margin:0 0 4px 0; font-size:24px; color:#38bdf8; }
+  .sub { color:#94a3b8; margin-bottom:20px; font-size:14px; }
+  .meta-strip { display:flex; flex-wrap:wrap; gap:16px; margin:-10px 0 20px 0; padding:8px 12px; background:#0f172a; border:1px solid #1e293b; border-radius:6px; font-size:13px; color:#cbd5e1; font-family:ui-monospace,monospace; }
+  .meta-strip strong { color:#38bdf8; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:24px; }
+  .card { background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:14px; }
+  .card .k { font-size:12px; color:#94a3b8; text-transform:uppercase; }
+  .card .v { font-size:24px; font-weight:700; margin-top:4px; }
+  .bad { color:#f87171; font-weight:600; }
+  .warn { color:#fbbf24; font-weight:600; }
+  .ok { color:#34d399; font-weight:600; }
+  h2 { font-size:16px; margin:24px 0 10px 0; color:#f8fafc; border-bottom:1px solid #1e293b; padding-bottom:6px; }
+  table { width:100%; border-collapse:collapse; background:#0f172a; border-radius:8px; overflow:hidden; font-size:13px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #1e293b; }
+  th { background:#1e293b; color:#cbd5e1; }
+  ul { background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:14px 28px; line-height:1.6; }
+</style>
+</head>
+<body>
+  <h1>kev-detective Demo Report</h1>
+  <div class="sub">QNX 8.0 Kernel Trace Analysis — Priority Inversion, APS Starvation &amp; MsgSend IPC Profiler</div>
+  
+  <div class="grid">
+    <div class="card"><div class="k">Total Events</div><div class="v">23</div></div>
+    <div class="card"><div class="k">Duration</div><div class="v">37120.0 µs</div></div>
+    <div class="card"><div class="k">CPUs / Switches</div><div class="v">2 / 7</div></div>
+    <div class="card"><div class="k">Priority Inversions</div><div class="v bad">1</div></div>
+    <div class="card"><div class="k">APS Bankruptcies</div><div class="v warn">1</div></div>
+  </div>
+
+  <h2>CPU &amp; APS Execution Swimlane (hover spans for details)</h2>
+  <svg viewBox="0 0 980 154" width="100%" xmlns="http://www.w3.org/2000/svg" style="background:#0f172a;border-radius:8px;font-family:ui-monospace,monospace;">
+<rect x="90" y="30" width="866" height="36" fill="#1e293b" rx="4"/>
+<text x="14" y="52" fill="#cbd5e1" font-size="12">CPU:00</text>
+<rect x="90" y="74" width="866" height="36" fill="#1e293b" rx="4"/>
+<text x="14" y="96" fill="#cbd5e1" font-size="12">CPU:01</text>
+<rect x="90.0" y="34" width="151.7" height="28" fill="#a78bfa" fill-opacity="0.85" rx="3"><title>logger_srv (pid:100, prio:10, APS:System) | 6144 cyc</title></rect>
+<text x="95.0" y="52" fill="#0f172a" font-size="11" font-weight="bold">logger_srv</text>
+<rect x="241.7" y="34" width="31.6" height="28" fill="#f472b6" fill-opacity="0.85" rx="3"><title>lidar_fusion (pid:200, prio:63, APS:SafetyCtrl) | 1280 cyc</title></rect>
+<rect x="140.6" y="78" width="303.4" height="28" fill="#fb923c" fill-opacity="0.85" rx="3"><title>media_decoder (pid:300, prio:25, APS:Infotainment) | 12288 cyc</title></rect>
+<text x="145.6" y="96" fill="#0f172a" font-size="11" font-weight="bold">media_decode</text>
+<rect x="273.3" y="34" width="613.2" height="28" fill="#a78bfa" fill-opacity="0.85" rx="3"><title>logger_srv (pid:100, prio:10, APS:System) | 24832 cyc</title></rect>
+<text x="278.3" y="52" fill="#0f172a" font-size="11" font-weight="bold">logger_srv</text>
+<rect x="444.0" y="78" width="512.0" height="28" fill="#34d399" fill-opacity="0.85" rx="3"><title>can_rx_driver (pid:400, prio:50, APS:SafetyCtrl) | 20736 cyc</title></rect>
+<text x="449.0" y="96" fill="#0f172a" font-size="11" font-weight="bold">can_rx_drive</text>
+<rect x="886.5" y="34" width="69.5" height="28" fill="#f472b6" fill-opacity="0.85" rx="3"><title>lidar_fusion (pid:200, prio:63, APS:SafetyCtrl) | 2816 cyc</title></rect>
+<text x="891.5" y="52" fill="#0f172a" font-size="11" font-weight="bold">lidar_fusion</text>
+<rect x="273.3" y="24" width="606.8" height="92" fill="#ef4444" fill-opacity="0.22" stroke="#ef4444" stroke-width="1.5"><title>PRIORITY INVERSION: lidar_fusion(prio 63) blocked on logger_srv(prio 10) for 24576.0 us</title></rect>
+<line x1="658.9" y1="18" x2="658.9" y2="134" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3"><title>APS BANKRUPTCY: SafetyCtrl (critical_us:5400)</title></line>
+<text x="662.9" y="16" fill="#fbbf24" font-size="11" font-weight="bold">APS BANKRUPT</text>
+</svg>
+
+  <h2>Priority Inversion Chains</h2>
+  <table><thead><tr><th>Blocked High-Prio Thread</th><th>Blocking Low-Prio Server</th><th>Duration</th><th>Detail</th></tr></thead><tbody><tr><td>lidar_fusion (pid:200, p63)</td><td>logger_srv (pid:100, p10)</td><td class='bad'>24576.00 µs</td><td>Server pid:100 executing at prio 10 while blocking client pid:200 (prio 63) on MsgSend rcvid:0x42</td></tr></tbody></table>
+
+  <h2>Adaptive Partitioning (APS) Bankruptcies</h2>
+  <table><thead><tr><th>Part ID</th><th>Partition</th><th>Timestamp</th><th>Critical Budget Used</th></tr></thead><tbody><tr><td>1</td><td>SafetyCtrl</td><td>25088</td><td class='warn'>5400 µs</td></tr></tbody></table>
+
+  <h2>IPC Latency (MsgSend → MsgReply)</h2>
+  <table><thead><tr><th>Client</th><th>Server</th><th>Count</th><th>Min (µs)</th><th>Avg (µs)</th><th>p95 (µs)</th><th>Max (µs)</th></tr></thead><tbody><tr><td>lidar_fusion (200)</td><td>logger_srv (100)</td><td>1</td><td>25344.0</td><td>25344.0</td><td>25344.0</td><td>25344.0</td></tr><tr><td>can_rx_driver (400)</td><td>logger_srv (100)</td><td>1</td><td>19968.0</td><td>19968.0</td><td>19968.0</td><td>19968.0</td></tr></tbody></table>
+
+  <h2>QNX 8.0 Remediation</h2>
+  <ul><li>Priority Inversion detected: enable PTHREAD_PRIO_INHERIT on shared mutexes or ensure QNX MsgSend/MsgReceive servers run with priority inheritance enabled (avoid _NTO_CHF_FIXED_PRIORITY).</li><li>APS Partition Bankruptcy detected: increase partition critical budget (`aps modify -b &lt;pct&gt; -B &lt;critical_ms&gt;`) or offload non-critical work out of the Safety/Control partition.</li><li>High IPC p95 latency (&gt;1ms): decouple synchronous MsgSend() calls on real-time threads using non-blocking MsgSendPulse() or dedicated worker threads.</li></ul>
+</body>
+</html>

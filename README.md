@@ -1,8 +1,13 @@
 # kev-detective
 
-**Zero-dependency QNX 8.0 kernel trace analyzer & interactive swimlane visualizer.**
+**Find hidden QNX 8.0 real-time scheduling bugs in 1 second — without opening Momentics.**
 
-Detects **Priority Inversion** across QNX `MsgSend`/`MsgReply` IPC chains, **Adaptive Partitioning Scheduler (APS) critical-budget bankruptcies**, and **IPC p95 latency spikes** from QNX `traceprinter` dumps — outputting a single self-contained HTML report and optional CI gate (`--strict`).
+When a QNX 8.0 system lags, `tracelogger` records a `.kev` kernel trace. `kev-detective` reads that trace (or `traceprinter` output) and automatically pinpoints:
+1. **Priority Inversion** — when a critical thread (e.g., `lidar_fusion`) gets stuck waiting on a low-priority server (`logger_srv`).
+2. **APS Budget Bankruptcy** — when a safety-critical Adaptive Partition (`SafetyCtrl`) exhausts its CPU budget.
+3. **IPC Latency Spikes** — min / avg / p95 / max round-trip times for `MsgSend` → `MsgReply`.
+
+It outputs a **single self-contained HTML swimlane report** and a **`--strict` CI gate** (exits `2` on regression). Zero external Python dependencies.
 
 ## Why?
 QNX Momentics System Profiler is a heavy desktop IDE. `kev-detective` runs anywhere Python 3.12+ runs (Linux, macOS, Windows, CI runners) with **zero external dependencies**.
